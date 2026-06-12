@@ -1,0 +1,193 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body{
+    width: 100%;
+}
+html{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: var(--bg-primary-color);
+    color: var(--text-primary-color);
+}
+
+
+main{
+    width: 100%;
+}
+main section{
+    width: 100%;
+    padding: var(--padding-xxl);
+    display: flex;
+    gap: var(--gutter-lg);
+}
+.btn{
+    padding: var(--padding-sm) var(--padding-lg);
+    border: none;
+    outline: none;
+    border-radius: var(--border-radius-md);
+    background-color: var(--bg-active-color);
+    cursor: pointer;
+    color: var(--text-active-color);
+    
+}
+#reset-btn{
+    background-color: var(--bg-danger-color);
+    color: var(--text-primary-color);
+}
+#download-btn{
+    background-color: var(--bg-success-color);
+    color: var(--text-primary-color);
+}
+@keyframes slide-in-left {
+    from {
+        transform: translateX(-140px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slide-in-right {
+    from {
+        transform: translateX(140px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slide-in-top {
+    from {
+        transform: translateY(-40px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+main section .left{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--gutter-lg);
+    width: 70%;
+    
+    animation: slide-in-left 0.9s ease-out both;
+}
+main section .right{
+    width: 30%;
+    background-color: var(--bg-secondary-color);
+    padding: var(--padding-lg);
+    border-radius: var(--border-radius-lg);
+    animation: slide-in-right 0.9s ease-out both;
+}
+main section .top{
+    display: flex;
+    align-items: center;
+    gap: var(--gutter-md);
+    animation: slide-in-top 0.9s ease-out both;
+}
+main section .bottom{
+    background-color: var(--bg-secondary-color);
+    width: 100%;
+    padding: var(--padding-xxl);
+    min-height: 280px;
+    border-radius: var(--border-radius-xl);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid transparent;
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    background-image:
+        linear-gradient(var(--bg-secondary-color), var(--bg-secondary-color)),
+        linear-gradient(135deg, #6b73ff, #00d4ff, #ff79c6);
+}
+main section .bottom .placeholder{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    opacity: 0.6;
+    gap: var(--gutter-md);
+
+}
+main section .bottom .placeholder i {
+    font-size: 10rem;
+}
+main section .bottom .placeholder p {
+    font-size: var(--font-size-lg);
+}
+main section .right{
+    display: flex;
+    flex-direction: column;
+    gap: var(--gutter-md);
+}
+main section .right .filters,
+main section .right .presets {
+    display: flex;
+    gap: var(--gutter-sm);
+    padding: var(--padding-md);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid transparent;
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    background-image:
+        linear-gradient(var(--bg-secondary-color), var(--bg-secondary-color)),
+        linear-gradient(135deg, #ff8a00, #e52e71, #7c49ff);
+}
+
+main section .right .filters{
+    flex-direction: column;
+}
+
+main section .right .presets{
+    flex-wrap: wrap;
+}
+main section .right .filter{
+    width: 100%;
+}
+main section .right .filter input{
+    width: 100%;
+    outline: none;
+    margin-top: var(--margin-sm);
+    appearance: none;    
+}
+main section .right .filter input::-webkit-slider-runnable-track{
+    width: 100%;
+    height: 3px;
+    background-color: var(--bg-active-color);
+    border-radius: 2px;
+}
+
+main section .right .filter input::-webkit-slider-thumb{
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background-color: red;
+    border-radius: 50%;
+    cursor: pointer;
+    margin-top: -8.5px;
+}
+canvas{
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    border-radius: var(--border-radius-xl);
+    display: none;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+.presets{
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gutter-sm);
+}
