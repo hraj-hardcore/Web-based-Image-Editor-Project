@@ -1,4 +1,4 @@
-# Chavvi Web Image Editor
+# Chromafy Web Image Editor
 
 A lightweight, client-side image editor built with vanilla HTML, CSS and JavaScript.
 
